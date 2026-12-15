@@ -25,12 +25,13 @@ declare module '@apiverve/subdomainfinder' {
 
 
   interface SubdomainFinderData {
-      rootDomain:  RootDomain;
-      subDomains:  SubDomain[];
-      count:       number | null;
-      totalFound:  number | null;
-      complete:    boolean | null;
-      hasWildcard: boolean | null;
+      rootDomain:   RootDomain;
+      subDomains:   SubDomain[];
+      count:        number | null;
+      totalFound:   number | null;
+      complete:     boolean | null;
+      limitReached: boolean | null;
+      hasWildcard:  boolean | null;
   }
   
   interface RootDomain {
@@ -42,17 +43,12 @@ declare module '@apiverve/subdomainfinder' {
       host:               null | string;
       records:            (null | string)[];
       source:             Source | null;
-      firstSeen:          Date | null;
-      certificateExpires: Date | null;
-      hostingProvider:    HostingProvider | null;
-  }
-  
-  enum HostingProvider {
-      Fastly = "Fastly",
+      firstSeen:          null;
+      certificateExpires: null;
+      hostingProvider:    null | string;
   }
   
   enum Source {
-      Certificate = "certificate",
       Wordlist = "wordlist",
   }
 
