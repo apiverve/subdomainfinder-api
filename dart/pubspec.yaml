@@ -1,6 +1,6 @@
 name: apiverve_subdomainfinder
 description: "Subdomain Finder discovers active subdomains and their resolved IP addresses for any target domain. It checks certificate transparency logs and common hostnames, returning matched hostnames, root A records, and scan completion status."
-version: 1.2.7
+version: 1.2.8
 homepage: https://apiverve.com/marketplace/subdomainfinder?utm_source=dart&utm_medium=referral&utm_content=homepage
 repository: https://github.com/apiverve/subdomainfinder-api/tree/main/dart
 

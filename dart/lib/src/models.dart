@@ -61,6 +61,7 @@ class SubdomainfinderData {
   num? count;
   num? totalFound;
   bool? complete;
+  bool? limitReached;
   bool? hasWildcard;
 
   SubdomainfinderData({
@@ -69,6 +70,7 @@ class SubdomainfinderData {
     this.count,
     this.totalFound,
     this.complete,
+    this.limitReached,
     this.hasWildcard,
   });
 
@@ -78,6 +80,7 @@ class SubdomainfinderData {
       count: json['count'],
       totalFound: json['totalFound'],
       complete: json['complete'],
+      limitReached: json['limitReached'],
       hasWildcard: json['hasWildcard'],
     );
 }
@@ -101,9 +104,9 @@ class SubdomainfinderDataSubdomainsItem {
   String? host;
   List<String>? records;
   String? source;
-  String? firstSeen;
-  String? certificateExpires;
-  dynamic hostingProvider;
+  dynamic firstSeen;
+  dynamic certificateExpires;
+  String? hostingProvider;
 
   SubdomainfinderDataSubdomainsItem({
     this.host,
