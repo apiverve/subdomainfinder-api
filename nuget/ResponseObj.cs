@@ -47,6 +47,9 @@ namespace APIVerve.API.SubdomainFinder
         [JsonProperty("complete")]
         public bool? Complete { get; set; }
 
+        [JsonProperty("limitReached")]
+        public bool? LimitReached { get; set; }
+
         [JsonProperty("hasWildcard")]
         public bool? HasWildcard { get; set; }
     }
@@ -72,13 +75,13 @@ namespace APIVerve.API.SubdomainFinder
         public Source? Source { get; set; }
 
         [JsonProperty("firstSeen")]
-        public DateTimeOffset? FirstSeen { get; set; }
+        public object FirstSeen { get; set; }
 
         [JsonProperty("certificateExpires")]
-        public DateTimeOffset? CertificateExpires { get; set; }
+        public object CertificateExpires { get; set; }
 
         [JsonProperty("hostingProvider")]
-        public HostingProvider? HostingProvider { get; set; }
+        public string HostingProvider { get; set; }
     }
 
     public partial class Premium
@@ -93,7 +96,5 @@ namespace APIVerve.API.SubdomainFinder
         public string[] LockedFields { get; set; }
     }
 
-    public enum HostingProvider { Fastly };
-
-    public enum Source { Certificate, Wordlist };
+    public enum Source { Wordlist };
 }
